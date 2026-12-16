@@ -1,6 +1,22 @@
 /*
-Cleaning Nashville Housing Data in SQL Queries
+==========================================================================================
+ Nashville Housing Data - Cleaning in SQL Server (T-SQL)
+ Author : Victor Adrian
+ Table  : [Nashville Housing]  (56,477 rows imported from data/raw/nashville_housing.xlsx)
+
+ Steps
+   1. Standardise SaleDate to DATE
+   2. Fill missing PropertyAddress from other sales of the same ParcelID (self-join)
+   3. Split PropertyAddress into street and city
+   4. Split OwnerAddress into street, city and state
+   5. Normalise SoldAsVacant (Y/N -> Yes/No)
+   6. Remove duplicate sales (ROW_NUMBER over the natural key)
+   7. Drop columns no longer needed (after stakeholder approval)
+
+ A Python replica of these steps with before/after checks is in scripts/clean.py.
+==========================================================================================
 */
+
 
 
 
@@ -89,7 +105,7 @@ ALTER TABLE [Nashville Housing]
 Add PropertySplitCity Nvarchar(255);
 
 Update [Nashville Housing]
-SET PropertySplitCity = SUBSTRING(PropertyAddress, CHARINDEX(',', PropertyAddress) + 1 , LEN(PropertyAddress))
+SET PropertySplitCity = LTRIM(SUBSTRING(PropertyAddress, CHARINDEX(',', PropertyAddress) + 1 , LEN(PropertyAddress)))
 
 
 --------------------------------------------------------------------------------------------------------------------------
@@ -113,7 +129,7 @@ ALTER TABLE [Nashville Housing]
 Add OwnerSplitAddress Nvarchar(255);
 
 Update [Nashville Housing]
-SET PropertySplitAddress = PARSENAME(REPLACE(OwnerAddress, ',', '.') , 3)
+SET OwnerSplitAddress = PARSENAME(REPLACE(OwnerAddress, ',', '.') , 3)
 
                -- Create and Update OwnerSplitCity column
 
@@ -121,7 +137,7 @@ ALTER TABLE [Nashville Housing]
 Add OwnerSplitCity Nvarchar(255);
 
 Update [Nashville Housing]
-SET OwnerSplitCity = PARSENAME(REPLACE(OwnerAddress, ',', '.') , 2)
+SET OwnerSplitCity = LTRIM(PARSENAME(REPLACE(OwnerAddress, ',', '.') , 2))
 
                -- Create and Update OwnerSplitState column
 
@@ -129,7 +145,7 @@ ALTER TABLE [Nashville Housing]
 Add OwnerSplitState Nvarchar(255);
 
 Update [Nashville Housing]
-SET OwnerSplitState = PARSENAME(REPLACE(OwnerAddress, ',', '.') , 1)
+SET OwnerSplitState = LTRIM(PARSENAME(REPLACE(OwnerAddress, ',', '.') , 1))
 
 
 --------------------------------------------------------------------------------------------------------------------------
