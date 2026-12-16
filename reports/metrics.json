@@ -1,0 +1,58 @@
+{
+  "before": {
+    "rows": 56477,
+    "null_property_address": 29,
+    "sold_as_vacant_values": {
+      "No": 51403,
+      "Yes": 4623,
+      "N": 399,
+      "Y": 52
+    },
+    "sold_as_vacant_Y_or_N": 451
+  },
+  "after": {
+    "rows": 56373,
+    "null_property_address": 0,
+    "sold_as_vacant_values": {
+      "No": 51704,
+      "Yes": 4669
+    },
+    "duplicate_rows": 0,
+    "duplicate_rows_removed": 104,
+    "property_addresses_filled": 29,
+    "property_cities": 14
+  },
+  "sales_by_year": {
+    "2013": 11292,
+    "2014": 14274,
+    "2015": 16734,
+    "2016": 14071,
+    "2019": 2
+  },
+  "median_price_by_year": {
+    "2013": 180000.0,
+    "2014": 195000.0,
+    "2015": 214500.0,
+    "2016": 229535.0,
+    "2019": 118500.0
+  },
+  "median_single_family_price_by_year": {
+    "2013": 185000.0,
+    "2014": 199000.0,
+    "2015": 210000.0,
+    "2016": 235000.0,
+    "2019": 118500.0
+  },
+  "top_cities": {
+    "NASHVILLE": 40216,
+    "ANTIOCH": 6286,
+    "HERMITAGE": 3126,
+    "MADISON": 2114,
+    "BRENTWOOD": 1696,
+    "OLD HICKORY": 1415,
+    "GOODLETTSVILLE": 735,
+    "NOLENSVILLE": 494
+  },
+  "single_family_share_pct": 60.5,
+  "sold_as_vacant_yes_pct": 8.3
+}
